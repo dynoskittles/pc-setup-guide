@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC Setup Guide | Aether Solutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --secondary: #a855f7;
+            --accent: #ec4899;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --bg-dark: #0a0a0f;
+            --bg-card: #12121a;
+            --bg-card-light: #1a1a24;
+            --border: #272735;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --gradient-1: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+            --shadow-glow: 0 0 40px rgba(99, 102, 241, 0.3);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body {
+            width: 100%; height: 100%;
+            background: var(--bg-dark);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            color: var(--text-primary);
+        }
+        .bg-anim {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+            background: radial-gradient(circle at 20% 80%, rgba(99,102,241,0.12) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(168,85,247,0.12) 0%, transparent 50%),
+                        radial-gradient(circle at 50% 50%, rgba(236,72,153,0.06) 0%, transparent 60%);
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+        /* LAYOUT */
+        #app { display: flex; width: 100vw; min-height: 100vh; }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 290px; background: rgba(12,12,20,0.9);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid var(--border);
+            padding: 32px 20px;
+            display: flex; flex-direction: column;
+            position: fixed; height: 100vh; z-index: 100;
+        }
+        .logo { display: flex; align-items: center; gap: 14px; margin-bottom: 40px; }
+        .logo-icon {
+            width: 46px; height: 46px;
+            background: var(--gradient-1);
+            border-radius: var(--radius-md);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 22px; color: white;
+            box-shadow: 0 0 20px rgba(99,102,241,0.4);
+            animation: logoGlow 3s ease-in-out infinite;
+        }
+        @keyframes logoGlow {
+            0%,100% { box-shadow: 0 0 20px rgba(99,102,241,0.4); }
+            50% { box-shadow: 0 0 35px rgba(168,85,247,0.5); }
+        }
+        .logo h2 {
+            font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px;
+            background: var(--gradient-1); -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .nav-header {
+            font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px;
+            color: var(--text-muted); font-weight: 700; margin-bottom: 12px; padding: 0 8px;
+        }
+        .nav-container { flex: 1; overflow-y: auto; padding-right: 4px; }
+        .nav-link {
+            padding: 13px 16px; border-radius: var(--radius-md); cursor: pointer;
+            margin-bottom: 5px; background: transparent;
+            transition: all 0.25s ease; color: var(--text-secondary);
+            font-weight: 500; font-size: 13px;
+            display: flex; align-items: center; gap: 10px;
+            border: 1px solid transparent; position: relative; overflow: hidden;
+        }
+        .nav-link:hover { background: rgba(99,102,241,0.08); color: var(--text-primary); transform: translateX(4px); border-color: rgba(99,102,241,0.15); }
+        .nav-link i { width: 18px; text-align: center; color: var(--primary); font-size: 12px; }
+        .status-panel {
+            padding: 18px; background: rgba(99,102,241,0.07);
+            border-radius: var(--radius-lg); margin-top: 20px;
+            border: 1px solid rgba(99,102,241,0.15);
+        }
+        .status-item { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-secondary); margin-bottom: 10px; }
+        .status-item:last-child { margin-bottom: 0; }
+        .status-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--success); box-shadow: 0 0 8px var(--success); animation: pulse 2s infinite; }
+        @keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.7; transform:scale(1.15); } }
+        .admin-toggle {
+            padding: 15px 20px; background: var(--gradient-1);
+            text-align: center; border-radius: var(--radius-lg);
+            cursor: pointer; font-weight: 700; font-size: 14px;
+            margin-top: 20px; transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(99,102,241,0.3);
+            position: relative; overflow: hidden;
+        }
+        .admin-toggle:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(99,102,241,0.4); }
+
+        /* MAIN */
+        .main-content { flex: 1; padding: 48px 52px; margin-left: 290px; overflow-y: auto; }
+        .header { margin-bottom: 44px; display: flex; justify-content: space-between; align-items: center; }
+        .header h1 {
+            font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 800;
+            background: var(--gradient-1); -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 6px;
+        }
+        .header p { color: var(--text-secondary); font-size: 15px; }
+        .header-badge {
+            padding: 11px 20px; background: rgba(99,102,241,0.1);
+            border: 1px solid rgba(99,102,241,0.2); border-radius: 30px;
+            font-size: 13px; color: var(--primary-light); font-weight: 600;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .header-badge i { animation: spin 3s linear infinite; }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        /* CARDS */
+        .game-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); gap: 28px; }
+        .game-card {
+            background: rgba(18,18,26,0.7); backdrop-filter: blur(20px);
+            padding: 30px; border-radius: var(--radius-xl);
+            border: 1px solid var(--border);
+            transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+            position: relative; overflow: hidden;
+        }
+        .game-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: var(--gradient-1); transform: scaleX(0); transform-origin: left;
+            transition: transform 0.35s ease;
+        }
+        .game-card:hover { transform: translateY(-6px); border-color: rgba(99,102,241,0.3); box-shadow: 0 16px 40px rgba(99,102,241,0.12); }
+        .game-card:hover::before { transform: scaleX(1); }
+        .game-card-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 22px; }
+        .game-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: var(--text-primary); display: flex; align-items: center; gap: 10px; }
+        .game-card h3 i { color: var(--primary); font-size: 16px; }
+        .card-badge { padding: 5px 12px; background: rgba(99,102,241,0.1); border-radius: 20px; font-size: 11px; color: var(--primary-light); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap; }
+        .section-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--primary); font-weight: 700; margin: 18px 0 10px; display: flex; align-items: center; gap: 6px; }
+        .section-block { padding: 18px; background: rgba(10,10,15,0.7); border-radius: var(--radius-md); font-size: 14px; line-height: 1.75; color: var(--text-secondary); border: 1px solid rgba(99,102,241,0.05); white-space: pre-line; }
+        .card-actions { margin-top: 22px; display: flex; gap: 10px; }
+        .btn-delete {
+            flex: 1; padding: 11px; background: rgba(239,68,68,0.08);
+            border: 1px solid rgba(239,68,68,0.2); color: var(--error);
+            border-radius: var(--radius-md); cursor: pointer; font-weight: 600;
+            font-size: 13px; transition: all 0.3s ease;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .btn-delete:hover { background: rgba(239,68,68,0.18); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(239,68,68,0.15); }
+
+        /* ADMIN PANEL */
+        .admin-panel {
+            position: fixed; right: -580px; top: 0; width: 540px; height: 100vh;
+            background: rgba(8,8,14,0.98); backdrop-filter: blur(40px);
+            border-left: 1px solid var(--border); padding: 36px;
+            overflow-y: auto; transition: right 0.4s cubic-bezier(0.4,0,0.2,1);
+            z-index: 1000; box-shadow: -20px 0 60px rgba(0,0,0,0.5);
+        }
+        .admin-panel.active { right: 0; }
+        .panel-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 36px; padding-bottom: 24px; border-bottom: 1px solid var(--border);
+        }
+        .panel-header h2 {
+            font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 800;
+            background: var(--gradient-1); -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .panel-header-actions { display: flex; gap: 10px; align-items: center; }
+        .close-btn {
+            width: 44px; height: 44px; background: rgba(99,102,241,0.1);
+            border: 1px solid rgba(99,102,241,0.15); border-radius: var(--radius-md);
+            cursor: pointer; color: var(--primary); font-size: 18px;
+            transition: all 0.3s ease; display: flex; align-items: center; justify-content: center;
+        }
+        .close-btn:hover { background: rgba(99,102,241,0.2); transform: rotate(90deg); }
+        .logout-btn {
+            padding: 10px 16px; background: rgba(239,68,68,0.1);
+            border: 1px solid rgba(239,68,68,0.25); border-radius: var(--radius-md);
+            cursor: pointer; color: var(--error); font-size: 13px; font-weight: 700;
+            font-family: 'Space Grotesk', sans-serif; transition: all 0.3s ease;
+            display: none; align-items: center; gap: 8px; white-space: nowrap;
+        }
+        .logout-btn:hover { background: rgba(239,68,68,0.2); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(239,68,68,0.2); }
+        .logout-btn.visible { display: flex; }
+
+        /* LOGIN */
+        .login-container { text-align: center; padding: 30px 0; }
+        .login-icon {
+            width: 76px; height: 76px; background: var(--gradient-1);
+            border-radius: var(--radius-xl); display: inline-flex;
+            align-items: center; justify-content: center; font-size: 34px;
+            color: white; margin-bottom: 22px; box-shadow: var(--shadow-glow);
+        }
+        .login-container h3 { font-family: 'Space Grotesk', sans-serif; font-size: 22px; color: var(--text-primary); margin-bottom: 8px; }
+        .login-container p { color: var(--text-muted); font-size: 14px; margin-bottom: 36px; }
+
+        /* FORMS */
+        .form-group { margin-bottom: 24px; }
+        .form-group label { display: block; font-size: 11px; font-weight: 700; color: var(--primary); margin-bottom: 9px; text-transform: uppercase; letter-spacing: 1px; }
+        .form-control {
+            width: 100%; padding: 15px 18px;
+            background: rgba(20,20,30,0.9); border: 2px solid var(--border);
+            border-radius: var(--radius-md); color: var(--text-primary);
+            font-size: 14px; font-family: 'Inter', sans-serif; transition: all 0.3s ease;
+        }
+        .form-control:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(99,102,241,0.1); }
+        .form-control::placeholder { color: var(--text-muted); }
+        textarea.form-control { min-height: 130px; resize: vertical; line-height: 1.6; }
+        .btn {
+            padding: 15px 28px; border: none; border-radius: var(--radius-md);
+            cursor: pointer; font-weight: 700; font-size: 15px;
+            transition: all 0.3s ease; width: 100%;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .btn-primary { background: var(--gradient-1); color: white; box-shadow: 0 4px 20px rgba(99,102,241,0.3); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(99,102,241,0.4); }
+        .btn-secondary { background: rgba(20,20,30,0.9); color: var(--text-primary); margin-top: 14px; border: 2px solid var(--border); }
+        .btn-secondary:hover { background: var(--bg-card-light); border-color: var(--primary); }
+        .dashboard-header { margin-bottom: 28px; }
+        .dashboard-header h3 { font-family: 'Space Grotesk', sans-serif; font-size: 22px; color: var(--text-primary); margin-bottom: 6px; }
+        .dashboard-header p { color: var(--text-muted); font-size: 13px; }
+
+        /* TOAST */
+        .toast {
+            position: fixed; top: 28px; right: 28px;
+            padding: 16px 22px; background: rgba(12,12,20,0.97);
+            backdrop-filter: blur(20px); border: 1px solid var(--border);
+            border-radius: var(--radius-md); display: flex; align-items: center; gap: 12px;
+            font-size: 14px; font-weight: 600; color: var(--text-primary);
+            opacity: 0; transform: translateX(120px); transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+            z-index: 9999; box-shadow: 0 10px 30px rgba(0,0,0,0.4); min-width: 260px;
+        }
+        .toast.show { opacity: 1; transform: translateX(0); }
+        .toast.success { border-color: rgba(34,197,94,0.4); }
+        .toast.success .toast-icon { color: var(--success); }
+        .toast.error { border-color: rgba(239,68,68,0.4); }
+        .toast.error .toast-icon { color: var(--error); }
+        .toast-icon { font-size: 18px; }
+
+        /* LIVE INDICATOR */
+        .live-indicator {
+            position: fixed; bottom: 28px; right: 28px;
+            padding: 14px 22px; background: rgba(34,197,94,0.12);
+            backdrop-filter: blur(10px); border: 1px solid rgba(34,197,94,0.3);
+            border-radius: 50px; display: flex; align-items: center; gap: 10px;
+            font-size: 13px; color: var(--success); font-weight: 700;
+            opacity: 0; transform: translateY(20px); transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(34,197,94,0.15);
+        }
+        .live-indicator.show { opacity: 1; transform: translateY(0); }
+
+        /* EMPTY STATE */
+        .empty-state { text-align: center; padding: 80px 20px; color: var(--text-muted); grid-column: 1 / -1; }
+        .empty-state i { font-size: 64px; margin-bottom: 20px; opacity: 0.2; display: block; }
+        .empty-state h3 { font-size: 22px; color: var(--text-secondary); margin-bottom: 10px; }
+        .empty-state p { font-size: 14px; }
+
+        /* LOADING */
+        .loading { display: flex; align-items: center; justify-content: center; min-height: 300px; color: var(--primary); font-size: 16px; font-weight: 600; grid-column: 1 / -1; }
+        .loading i { animation: spin 1s linear infinite; margin-right: 12px; font-size: 22px; }
+
+        /* FLASH */
+        @keyframes flash { 0%,100% { opacity:1; } 50% { opacity:0.5; background: rgba(99,102,241,0.12); } }
+        .update-flash { animation: flash 0.6s ease; }
+
+        @media (max-width: 1100px) {
+            .main-content { margin-left: 0; padding: 24px; }
+            .sidebar { transform: translateX(-100%); }
+            .game-container { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .admin-panel { width: 100%; right: -100%; }
+            .header h1 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-anim"></div>
+
+    <div id="app">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-bolt"></i></div>
+                <h2>Aether Solutions</h2>
+            </div>
+            <div class="nav-header">Quick Navigation</div>
+            <div class="nav-container" id="navContainer"></div>
+            <div class="status-panel">
+                <div class="status-item">
+                    <div class="status-dot"></div>
+                    <span>Live Sync Active</span>
+                </div>
+                <div class="status-item">
+                    <i class="fas fa-users" style="color:var(--primary);width:18px;"></i>
+                    <span><span id="clientCount">1</span> connected</span>
+                </div>
+            </div>
+            <div class="admin-toggle" onclick="openAdmin()">
+                <i class="fas fa-shield-halved"></i>&nbsp; Admin Panel
+            </div>
+        </aside>
+
+        <!-- MAIN -->
+        <main class="main-content">
+            <div class="header">
+                <div>
+                    <h1>PC Setup Guide</h1>
+                    <p>Real-time synchronized configuration guides</p>
+                </div>
+                <div class="header-badge">
+                    <i class="fas fa-sync-alt"></i> Live Updates
+                </div>
+            </div>
+            <div id="gameContainer" class="game-container">
+                <div class="loading">
+                    <i class="fas fa-spinner"></i> Loading guides...
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ADMIN PANEL -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="panel-header">
+            <h2>Admin Panel</h2>
+            <div class="panel-header-actions">
+                <button class="logout-btn" id="logoutBtn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+                <button class="close-btn" onclick="closeAdmin()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- LOGIN SECTION -->
+        <div id="loginSection">
+            <div class="login-container">
+                <div class="login-icon">
+                    <i class="fas fa-shield-halved"></i>
+                </div>
+                <h3>Admin Login</h3>
+                <p>Enter your credentials to access the dashboard</p>
+            </div>
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="username" class="form-control" placeholder="Enter your username" autocomplete="off">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="password" class="form-control" placeholder="Enter your password">
+            </div>
+            <button class="btn btn-primary" id="loginBtn" onclick="login()">
+                <i class="fas fa-sign-in-alt"></i> Login to Dashboard
+            </button>
+        </div>
+
+        <!-- DASHBOARD SECTION -->
+        <div id="dashboard" style="display:none;">
+            <div class="dashboard-header">
+                <h3>Add New Entry</h3>
+                <p>Fill in the details below to add a new setup guide</p>
+            </div>
+            <div class="form-group">
+                <label>Title</label>
+                <input type="text" id="gameTitle" class="form-control" placeholder="e.g. Warzone FPS Boost Guide">
+            </div>
+            <div class="form-group">
+                <label>Instructions</label>
+                <textarea id="sectionOne" class="form-control" rows="6" placeholder="Enter step-by-step instructions..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>Additional Notes / Requirements</label>
+                <textarea id="sectionTwo" class="form-control" rows="5" placeholder="Enter compatibility info, requirements, or notes..."></textarea>
+            </div>
+            <button class="btn btn-primary" onclick="addGame()">
+                <i class="fas fa-plus-circle"></i> Add Entry
+            </button>
+            <button class="btn btn-secondary" onclick="closeAdmin()">
+                <i class="fas fa-times"></i> Close Panel
+            </button>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">
+        <i class="toast-icon fas fa-check-circle"></i>
+        <span id="toastMsg">Success!</span>
+    </div>
+
+    <!-- LIVE INDICATOR -->
+    <div class="live-indicator" id="liveIndicator">
+        <i class="fas fa-wifi"></i> Content updated live
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        // ─── STATE ───────────────────────────────────────────────────────────
+        let games = [];
+        let adminLoggedIn = false;
+
+        // Always clear any old session on page load
+        localStorage.removeItem("isAdmin");
+
+        // ─── SOCKET ──────────────────────────────────────────────────────────
+        const socket = io();
+
+        socket.on('connect', () => {
+            console.log('Connected to server');
+        });
+
+        socket.on('initialData', (data) => {
+            games = data;
+            renderGames();
+        });
+
+        socket.on('dataUpdated', (data) => {
+            games = data;
+            renderGames();
+            showLiveIndicator();
+        });
+
+        socket.on('clientCount', (count) => {
+            document.getElementById('clientCount').textContent = count;
+        });
+
+        // ─── RENDER ──────────────────────────────────────────────────────────
+        function renderGames() {
+            const container = document.getElementById('gameContainer');
+            const nav = document.getElementById('navContainer');
+
+            if (!games || games.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-folder-open"></i>
+                        <h3>No Entries Yet</h3>
+                        <p>Setup guides will appear here once added via the Admin Panel</p>
+                    </div>`;
+                nav.innerHTML = '';
+                return;
+            }
+
+            container.innerHTML = '';
+            nav.innerHTML = '';
+
+            games.forEach((game) => {
+                container.innerHTML += `
+                    <div class="game-card" id="game-${game.id}">
+                        <div class="game-card-header">
+                            <h3><i class="fas fa-cube"></i>${game.title}</h3>
+                            <span class="card-badge">Guide</span>
+                        </div>
+                        <div class="section-label"><i class="fas fa-list-check"></i> Instructions</div>
+                        <div class="section-block">${game.sectionOne || 'No instructions provided.'}</div>
+                        <div class="section-label"><i class="fas fa-sticky-note"></i> Additional Notes</div>
+                        <div class="section-block">${game.sectionTwo || 'No additional notes.'}</div>
+                        ${adminLoggedIn ? `
+                        <div class="card-actions">
+                            <button class="btn-delete" onclick="deleteGame(${game.id})">
+                                <i class="fas fa-trash-alt"></i> Delete Entry
+                            </button>
+                        </div>` : ''}
+                    </div>`;
+
+                nav.innerHTML += `
+                    <div class="nav-link" onclick="scrollToGame(${game.id})">
+                        <i class="fas fa-chevron-right"></i>${game.title}
+                    </div>`;
+            });
+        }
+
+        function scrollToGame(id) {
+            const el = document.getElementById('game-' + id);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                el.classList.add('update-flash');
+                setTimeout(() => el.classList.remove('update-flash'), 600);
+            }
+        }
+
+        // ─── ADMIN PANEL ─────────────────────────────────────────────────────
+        function openAdmin() {
+            document.getElementById('adminPanel').classList.add('active');
+            if (adminLoggedIn) {
+                showDashboard();
+            } else {
+                showLogin();
+            }
+        }
+
+        function closeAdmin() {
+            document.getElementById('adminPanel').classList.remove('active');
+        }
+
+        function showLogin() {
+            document.getElementById('loginSection').style.display = 'block';
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('logoutBtn').classList.remove('visible');
+        }
+
+        function showDashboard() {
+            document.getElementById('loginSection').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+            document.getElementById('logoutBtn').classList.add('visible');
+        }
+
+        // ─── AUTH ─────────────────────────────────────────────────────────────
+        function login() {
+            const user = document.getElementById('username').value.trim();
+            const pass = document.getElementById('password').value;
+
+            if (!user || !pass) {
+                showToast('Please enter username and password', 'error');
+                return;
+            }
+
+            if (user === 'Aether' && pass === 'Aether123!') {
+                adminLoggedIn = true;
+                showDashboard();
+                renderGames();
+                showToast('Welcome back, Admin!', 'success');
+            } else {
+                showToast('Invalid username or password', 'error');
+                document.getElementById('password').value = '';
+                document.getElementById('password').focus();
+            }
+        }
+
+        function logout() {
+            adminLoggedIn = false;
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            showLogin();
+            renderGames();
+            closeAdmin();
+            showToast('Logged out successfully', 'success');
+        }
+
+        // ─── CRUD ─────────────────────────────────────────────────────────────
+        async function addGame() {
+            const titleEl = document.getElementById('gameTitle');
+            const s1El = document.getElementById('sectionOne');
+            const s2El = document.getElementById('sectionTwo');
+
+            const title = titleEl.value.trim();
+            const sectionOne = s1El.value.trim();
+            const sectionTwo = s2El.value.trim();
+
+            if (!title) {
+                showToast('Please enter a title', 'error');
+                titleEl.focus();
+                return;
+            }
+
+            try {
+                const res = await fetch('/api/games', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ title, sectionOne, sectionTwo })
+                });
+
+                if (res.ok) {
+                    titleEl.value = '';
+                    s1El.value = '';
+                    s2El.value = '';
+                    showToast('Entry added successfully!', 'success');
+                } else {
+                    showToast('Failed to add entry', 'error');
+                }
+            } catch (err) {
+                console.error(err);
+                showToast('Connection error', 'error');
+            }
+        }
+
+        async function deleteGame(id) {
+            if (!confirm('Delete this entry? This cannot be undone.')) return;
+
+            try {
+                const res = await fetch('/api/games/' + id, { method: 'DELETE' });
+                if (res.ok) {
+                    showToast('Entry deleted', 'success');
+                } else {
+                    showToast('Failed to delete entry', 'error');
+                }
+            } catch (err) {
+                console.error(err);
+                showToast('Connection error', 'error');
+            }
+        }
+
+        // ─── UI HELPERS ───────────────────────────────────────────────────────
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const msg = document.getElementById('toastMsg');
+            const icon = toast.querySelector('.toast-icon');
+
+            toast.className = 'toast ' + type;
+            msg.textContent = message;
+            icon.className = 'toast-icon fas ' + (type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle');
+
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3500);
+        }
+
+        function showLiveIndicator() {
+            const el = document.getElementById('liveIndicator');
+            el.classList.add('show');
+            setTimeout(() => el.classList.remove('show'), 3000);
+        }
+
+        // ─── KEYBOARD ─────────────────────────────────────────────────────────
+        document.getElementById('username').addEventListener('keydown', (e) => { if (e.key === 'Enter') login(); });
+        document.getElementById('password').addEventListener('keydown', (e) => { if (e.key === 'Enter') login(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAdmin(); });
+    </script>
+</body>
+</html>
